@@ -5,7 +5,8 @@ Effectively the bus can only be used for two devices; the boiler and thermostat.
 # Signaling
 On top of the power provided by the boiler a RS232 serial signals is put. The mark state (1) is a low level and the space state (0) is a high level. The picture below shows a picture of the signaling. Signal A (bottom) show the signal after the DC component has been removed. Signal B (top) shows the signal after detection. 
 
-![Start signal](break_and_start.png)
+![break_and_start](https://user-images.githubusercontent.com/104222469/204401910-1c3fbd55-045c-404b-b8f1-1fb62af83fa6.png)
+
 
 The signal is a 4800 baud, 8N1 (8 bytes, no parity, 1 stop bit) signal.
 
