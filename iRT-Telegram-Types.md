@@ -72,6 +72,70 @@ Example:
 | 2 | not used | |
 | 3 | checksum | |
 
+# Telegram Type : 0x11 (Set)
+
+Unknown
+
+Example:
+```
+11 52 25 FF
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0x11) | |
+| 1 | unknown | |
+| 2 | not used | |
+| 3 | checksum | |
+
+# Telegram Type : 0x14 (Set)
+
+Unknown
+
+Example:
+```
+14 52 25 00
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0x14) | |
+| 1 | unknown | |
+| 2 | not used | |
+| 3 | checksum | |
+
+# Telegram Type : 0x15 (Set)
+
+Unknown
+
+Example:
+```
+15 52 25 04
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0x15) | |
+| 1 | unknown | |
+| 2 | not used | |
+| 3 | checksum | |
+
+# Telegram Type : 0x17 (Set)
+
+Unknown
+
+Example:
+```
+17 52 25 FF
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0x17) | |
+| 1 | unknown | |
+| 2 | not used | |
+| 3 | checksum | |
+
 # Telegram Type : 0x73 (Set)
 
 Unknown
@@ -244,6 +308,10 @@ I do not have an external temperate sensor. But I have tested with several resis
 | 47340 | 0xD3 (211) | -7 &deg;C |
 | 68810 | 0xE0 (224) | -16 &deg;C |
 
+This fits (beside -7°C and -16°C) pretty good to the manual of the GB112
+
+![external_sensor_GB112](https://user-images.githubusercontent.com/104222469/204925871-629b5eae-e853-403e-a787-566c992ae778.png)
+
 # Telegram Type : 0x90 (Get)
 
 Maximum heating water temperate. This is the value of the knob on the boiler controlling the maximum (heating)water temperature.
@@ -333,7 +401,6 @@ The reported temperature in the message and what is displayed on a EcomLine IV i
 | 07 (0x07) |    | 17 (0x11) |    | 27 (0x1B) | 35 | 37 (0x25) | 43 | 47 (0x2F) | 51 | 57 (0x39) | 59 | 67 (0x43) | 67 | 77 (0x4D) | 77 |
 | 08 (0x08) |    | 18 (0x12) |    | 28 (0x1C) | 36 | 38 (0x26) | 44 | 48 (0x30) | 52 | 58 (0x3A) | 60 | 68 (0x44) | 68 | 78 (0x4E) | 78 |
 | 09 (0x09) |    | 19 (0x13) | 27 | 29 (0x1D) | 36 | 39 (0x27) | 45 | 49 (0x31) | 53 | 59 (0x3B) | 61 | 69 (0x45) | 69 | 79 (0x4F) | 79 |
-
 
 # Telegram Type : 0xA6 (Get)
 
@@ -432,3 +499,36 @@ DE A5 F0 XX C6
 | 4 | burnMaxPower | Seems to be the readout of the knob on UBA for heating power |
 
 The max-power in percent = burnMaxPower / 2.55 (0xFF = 100%)
+
+# Telegram Type : 0xE8 (Get)
+
+Unknown
+
+Example:
+```
+E8 A5 F0 XX C6
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0xE8) | |
+| 1-2 | not used | |
+| 3 | checksum | |
+| 4 | unknown | |
+
+# Telegram Type : 0xED (Get)
+
+Unknown
+
+Example:
+```
+ED A5 F0 XX C6
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0xED) | |
+| 1-2 | not used | |
+| 3 | checksum | |
+| 4 | unknown | |
+
