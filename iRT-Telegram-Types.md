@@ -312,6 +312,10 @@ This fits (beside -7°C and -16°C) pretty good to the manual of the GB112
 
 ![external_sensor_GB112](https://user-images.githubusercontent.com/104222469/204925871-629b5eae-e853-403e-a787-566c992ae778.png)
 
+With the given raw values and the temperatures from above table, we can calculate the external temperatur as follows:
+
+![return_value_vs_external_temperature](https://user-images.githubusercontent.com/104222469/204929449-1c3887a5-7879-4dca-8253-21e33d87a115.png)
+
 # Telegram Type : 0x90 (Get)
 
 Maximum heating water temperate. This is the value of the knob on the boiler controlling the maximum (heating)water temperature.
