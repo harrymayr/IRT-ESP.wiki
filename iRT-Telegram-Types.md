@@ -316,6 +316,13 @@ With the given raw values and the temperatures from above table, we can calculat
 
 ![return_value_vs_external_temperature](https://user-images.githubusercontent.com/104222469/204929449-1c3887a5-7879-4dca-8253-21e33d87a115.png)
 
+But formula is not yet precice, The Easy Control adapter show different values (tbc):
+
+| Easy Control | above formula &deg;C|
+|-|-|
+| -3.5 &deg;C | -2.2 &deg;C |
+
+
 # Telegram Type : 0x90 (Get)
 
 Maximum heating water temperate. This is the value of the knob on the boiler controlling the maximum (heating)water temperature.
