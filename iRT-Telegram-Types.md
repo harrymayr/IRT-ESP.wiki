@@ -479,7 +479,7 @@ AB 52 25 9B AA
 
 # Telegram Type : 0xC9 (Get)
 
-5 minutes down-counter if burner is on.
+Burner period timer. New burner start - if flowtemp request - if count to 0. Start for GB112 with 5 if burner starts.
 
 Example:
 ```
