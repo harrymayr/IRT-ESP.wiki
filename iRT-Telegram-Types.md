@@ -216,38 +216,6 @@ Example:
 | 3 | checksum | |
 | 4 | power | Show 0xA0 if central heating is off. Otherwise works for me with: power / 4 + 37|
 
-# Telegram Type : 0x84 (Get)
-
-Unknown
-
-Example:
-```
-84 C3 79 A8 57
-```
-
-| pos | description | notes |
-| - | - | - |
-| 0 | type (0x84) | |
-| 1-2 | not used | |
-| 3 | checksum | |
-| 4 | unknown | |
-
-# Telegram Type : 0x85 (Get)
-
-Unknown
-
-Example:
-```
-85 C3 79 E7 74
-```
-
-| pos | description | notes |
-| - | - | - |
-| 0 | type (0x85) | |
-| 1-2 | not used | |
-| 3 | checksum | |
-| 4 | unknown | |
-
 # Telegram Type : 0x86 (Get)
 
 Burner max power setting. This message reports the setting on the UBA of the max power setting (1-10).
@@ -322,6 +290,43 @@ But formula is not yet precice, The Easy Control adapter show different values (
 |-|-|
 | -3.5 &deg;C | -2.2 &deg;C |
 
+# Telegram Type : 0x8B (Get)
+
+Current warm water temperature with higher resolution. Only available in active mode.
+
+Example:
+```
+8B 00 00 8B 67
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0x8B) | |
+| 1-2 | not used | |
+| 3 | checksum | |
+| 4 | value | |
+
+Calculation not finaly fixed, but following formula has only on some circumstances deviation to value from command 0xA8 of less than 2°C (typical deviation > 0.5°C)
+
+temperature (*10) = (268-value)/0.255-1
+
+# Telegram Type : 0x8C (Get)
+
+Flow temperature with higher resolution. Only available in active mode.
+
+Example:
+```
+8C 00 00 8C 75
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0x8C) | |
+| 1-2 | not used | |
+| 3 | checksum | |
+| 4 | value | |
+
+Calculation: Flowtemp (*10) = (240-value)*5
 
 # Telegram Type : 0x90 (Get)
 
@@ -542,4 +547,18 @@ ED A5 F0 XX C6
 | 1-2 | not used | |
 | 3 | checksum | |
 | 4 | unknown | |
+
+# List of unknown / yet not used Get-commands
+
+| command | data seen in at least 24h (on GB112) | notes |
+| - | - | - |
+| 0x80 | 0x28 | - |
+| 0x84 | 0x55 if burner runs (servicecode 0L, 0U, -H, =H); 0x57 otherwise | - |
+| 0x85 | 0x04 (SC: -H, =H); 0x14, 0x64 (both before -H/=H); 0x74 (after -H/=H) | could be fan/ignition, 0x74 does not change if pump goes OFF |
+| 0x87 | 0x08 | - |
+| 0x88 | 0x00 | - |
+| 0x89 | 0x00; 0x01 | 0x01 set after burner power increases from 30% due to additional heat load (flowtemp cool down) |
+| 0x8D | 0x2F | - |
+| 0x8E | 0xFE | - |
+| 0x8F | 0x69 | - |
 
