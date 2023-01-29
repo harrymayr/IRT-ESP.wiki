@@ -562,11 +562,15 @@ ED A5 F0 XX C6
 | 0x8E | 0xFE | - |
 | 0x8F | 0x69 | - |
 | 0x92 | 0x08 | - |
+| 0x94 | 0xFF | - |
+| 0x95 | 0xAA burner off, 0 - 255 | similar to 0x83; Burner power / Modulation level |
+| 0x96 | ?? | - |
 | 0x97 | 0x00, 0x03, 0x04, 0x07, 0x80, 0x83  | 0x00: burner off, 0x03: -H, 0x07: =H, other flags open |
 | 0x98 | 0xC0: burner off, 0xBF: -H, 0xF6: =H| - |
 | 0x99 | 0xFF | - |
 | 0x9A | 0x00 | - |
 | 0x9B | 0x25: burner off, 0x27: -H & =H (more then 30%); 0x26: minimum burner power? | - |
+| 0x9C | ?? | - |
 | 0x9D & 0x9E | (value(0x9D)*256 + value(0x9E)) / 100 | shape of flow-temperature but no linear relation to value of 0xA4 | 
 | 0x9F & 0xA0 | (value(0x9F)*256 + value(0xA0)) / 100 | shape of return-temperaturebut no linear relation to value of 0xA6 |
 |||![Return_Flow_Temp_fine](https://user-images.githubusercontent.com/104222469/215330206-bd89b909-6bf1-45d0-9cb2-b9689f10d35f.PNG)|
