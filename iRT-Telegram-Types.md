@@ -561,18 +561,20 @@ ED A5 F0 XX C6
 | 0x8D | 0x2F | - |
 | 0x8E | 0xFE | - |
 | 0x8F | 0x69 | - |
+| 0x91 | centered around 0x80 | no idea about the meaning |
+|||![Command0x91](https://user-images.githubusercontent.com/104222469/215358897-d171ec66-19d9-4152-b09c-e0b565491101.PNG)|
 | 0x92 | 0x08 | - |
 | 0x94 | 0xFF | - |
 | 0x95 | 0xAA burner off, 0 - 255 | similar to 0x83; Burner power / Modulation level |
-| 0x96 | ?? | - |
+| 0x96 | 0xFF | - |
 | 0x97 | 0x00, 0x03, 0x04, 0x07, 0x80, 0x83  | 0x00: burner off, 0x03: -H, 0x07: =H, other flags open |
 | 0x98 | 0xC0: burner off, 0xBF: -H, 0xF6: =H| - |
 | 0x99 | 0xFF | - |
 | 0x9A | 0x00 | - |
-| 0x9B | 0x25: burner off, 0x27: -H & =H (more then 30%); 0x26: minimum burner power? | - |
-| 0x9C | ?? | - |
+| 0x9B & 0x9C | value(0x9B)*256 + value(0x9C) / 100 | similar to 0xA1 & 0xA2 with different offset and scale (flame current?) |
+||| ![Command0x9C](https://user-images.githubusercontent.com/104222469/215359119-b7ec4e85-5b36-4259-b6aa-be25b32d129f.PNG)|
 | 0x9D & 0x9E | (value(0x9D)*256 + value(0x9E)) / 100 | shape of flow-temperature but no linear relation to value of 0xA4 | 
-| 0x9F & 0xA0 | (value(0x9F)*256 + value(0xA0)) / 100 | shape of return-temperaturebut no linear relation to value of 0xA6 |
+| 0x9F & 0xA0 | (value(0x9F)*256 + value(0xA0)) / 100 | shape of return-temperature but no linear relation to value of 0xA6 |
 |||![Return_Flow_Temp_fine](https://user-images.githubusercontent.com/104222469/215330206-bd89b909-6bf1-45d0-9cb2-b9689f10d35f.PNG)|
 | 0xA1 & 0xA2 | value(0xA1)*256 + value(0xA2) | not sure of the meaning, maybe flame-current (with some scale/offset)?? |
 |||![FlameCurrent](https://user-images.githubusercontent.com/104222469/215330976-5cbc40fb-44ce-44fb-8be7-843d4d176a1a.PNG)|
