@@ -567,5 +567,12 @@ ED A5 F0 XX C6
 | 0x99 | 0xFF | - |
 | 0x9A | 0x00 | - |
 | 0x9B | 0x25: burner off, 0x27: -H & =H (more then 30%); 0x26: minimum burner power? | - |
-| 0x9D | 0x09 - 0x1C | looks like a very coarse flow-temp |
-| 0x9F | 0x09 - 0x19 | looks like a very coarse return-temp |
+| 0x9D & 0x9E | (value(0x9D)*256 + value(0x9E)) / 100 | shape of flow-temperature but no linear relation to value of 0xA4 | 
+| 0x9F & 0xA0 | (value(0x9F)*256 + value(0xA0)) / 100 | shape of return-temperaturebut no linear relation to value of 0xA6 |
+|||![Return_Flow_Temp_fine](https://user-images.githubusercontent.com/104222469/215330206-bd89b909-6bf1-45d0-9cb2-b9689f10d35f.PNG)|
+| 0xA1 & 0xA2 | value(0xA1)*256 + value(0xA2) | not sure of the meaning, maybe flame-current (with some scale/offset)?? |
+|||![FlameCurrent](https://user-images.githubusercontent.com/104222469/215330976-5cbc40fb-44ce-44fb-8be7-843d4d176a1a.PNG)|
+| 0xA5 | 0 - 9 | changes at least every 10 second, no obvious order |
+| 0xA7 | 0 - 9 | changes at least  every 10 second, no obvious order |
+|||![CommandsA5 A7](https://user-images.githubusercontent.com/104222469/215331710-29e3a5a9-37c7-42ca-bb8b-2a90122f25c2.PNG)|
+| 0xA9 | 0 - 255 | changes every hour, counts up, no dependency to burner runtime |
