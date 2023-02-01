@@ -582,3 +582,17 @@ ED A5 F0 XX C6
 | 0xA7 | 0 - 9 | changes at least  every 10 second, no obvious order |
 |||![CommandsA5 A7](https://user-images.githubusercontent.com/104222469/215331710-29e3a5a9-37c7-42ca-bb8b-2a90122f25c2.PNG)|
 | 0xA9 | 0 - 255 | changes every hour, counts up, no dependency to burner runtime |
+| 0xAC | 0: (SC 0H), 87: =H, 42-47 if pump is on, 53 after reset  | looks like an internal setpoint (max possible for the intendend mode?)  of the burner power |
+| 0xAE | same as 0xA4 (current flow temp) | - |
+| 0xAF | 0x01 if pump is on, 0x61: =H, 0x80 if pump is off, 0x05: ?? | - |
+| 0xB1 | 0x10 if pump is on, 0 otherwise (after reset) | - |
+| 0xB4 | 0 | - |
+| 0xB5 | 0 | - |
+| 0xB6 | 0 | - |
+| 0xB8 | 0x80 if pump is on, 0 otherwise | - |
+| 0xB9 | 0 | - |
+| 0xBA | 1 - 5 | - |
+| 0xBB | 1 - 10 | - |
+| 0xBC | 1 - 60 | count down seconds (at least 10 sec resolution) |
+| 0xBD | 1 - 60 | count down minutes |
+| 0xBE | 1-96 | count down hours - all of the 3 times are independend of burner runtime but start after a reset w/ 96:60:59|
