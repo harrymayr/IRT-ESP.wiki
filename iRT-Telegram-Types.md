@@ -585,11 +585,12 @@ ED A5 F0 XX C6
 | 0xAC | 0: (SC 0H), 87: =H, 42-47 if pump is on, 53 after reset  | looks like an internal setpoint (max possible for the intendend mode?)  of the burner power |
 | 0xAE | same as 0xA4 (current flow temp) | - |
 | 0xAF | 0x01 if pump is on, 0x61: =H, 0x80 if pump is off, 0x05: ?? | - |
+| 0xB0 | 0x08: SC='0U'; 0x0A: '0H'; 0x0C: '0y'; 0x28: '0C'?; 0x40: '-H'; 0x64: '=H'| also see values 0x00, 0x60 and 0x68 |
 | 0xB1 | 0x10 if pump is on, 0 otherwise (after reset) | - |
 | 0xB4 | 0 | - |
 | 0xB5 | 0 | - |
 | 0xB6 | 0 | - |
-| 0xB8 | 0x80 if pump is on, 0 otherwise | - |
+| 0xB8 | 1-96(?) | count up hours - independend of burner runtime|
 | 0xB9 | 0 | - |
 | 0xBA | 1 - 5 | - |
 | 0xBB | 1 - 10 | - |
