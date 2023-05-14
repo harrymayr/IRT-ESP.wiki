@@ -564,7 +564,7 @@ ED A5 F0 XX C6
 | 0x91 | centered around 0x80 | no idea about the meaning |
 |||![Command0x91](https://user-images.githubusercontent.com/104222469/215358897-d171ec66-19d9-4152-b09c-e0b565491101.PNG)|
 | 0x92 | 0x08 | - |
-| 0x94 | 0xFF | - |
+| 0x94 | 0xFF: burner off, 0x00: burner on | - |
 | 0x95 | 0xAA burner off, 0 - 255 | similar to 0x83; Burner power / Modulation level |
 | 0x96 | 0xFF | - |
 | 0x97 | 0x00, 0x03, 0x04, 0x07, 0x80, 0x83  | 0x00: burner off, 0x03: -H, 0x07: =H, other flags open |
