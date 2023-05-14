@@ -668,7 +668,7 @@ iRT-ESP uses this number to figure out the boiler-type.
 | 0xAC | 0: (SC 0H), 87: =H, 42-47 if pump is on, 53 after reset  | looks like an internal setpoint (max possible for the intendend mode?)  of the burner power |
 | 0xAD | 0xFF: SC='=H', mostly 0x02 if burner is off. 2-38 otherwise | beside 0xFF not strong syncronized w/ SC |
 | 0xAE | same as 0xA4 (current flow temp) | - |
-| 0xAF | 0x01 if pump is on, 0x61: =H, 0x80 if pump is off, 0x05: ?? | - |
+| 0xAF | 0x01 if pump is on, 0x61: =H, 0x80 if pump is off, 0x40: 3way valve active, 0x05: ?? | - |
 | 0xB0 | 0x08: SC='0U'; 0x0A: '0H'; 0x0C: '0y'; 0x28: '0C'?; 0x40: '-H'; 0x64: '=H'| also see values 0x00, 0x60 and 0x68 |
 | 0xB1 | 0x10 if pump is on, 0 otherwise (after reset) | - |
 | 0xB4 | 0 | - |
