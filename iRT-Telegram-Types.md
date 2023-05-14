@@ -152,6 +152,8 @@ Example:
 | 2 | not used | |
 | 3 | checksum | |
 
+This command is seen prior a 0x01 & 0x07 command. Looks like, that this command triggers the heating pump timer. If this command is not send, heating pump do not stop.
+
 # Telegram Type : 0x78 (Set)
 
 Unknown
