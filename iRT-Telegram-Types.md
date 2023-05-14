@@ -484,7 +484,7 @@ AB 52 25 9B AA
 
 # Telegram Type : 0xC9 (Get)
 
-Burner period timer. New burner start - if flowtemp request - if count to 0. Start for GB112 with 5 if burner starts.
+Burner period timer. New burner start - if flowtemp request - if count to 0. Start-value depend on setting of the anti-pendel time.
 
 Example:
 ```
@@ -496,7 +496,7 @@ C9 A5 F0 71 04
 | 0 | type (0xC9) | |
 | 1-2 | not used | |
 | 3 | checksum | |
-| 4 | count | values 4 to 0, changes every minute, if burner is on|
+| 4 | count | values 4 to 0 (if set to 5), changes every minute, if burner is on|
 
 # Telegram Type : 0xDE (Get)
 
@@ -547,6 +547,89 @@ ED A5 F0 XX C6
 | 1-2 | not used | |
 | 3 | checksum | |
 | 4 | unknown | |
+
+# Spezial functions
+
+## Telegram Type : 0xF0 (Get)
+
+This is a 2-byte get-function, The service key poll sub-functions 0x01 - 0x1F
+
+Example:
+```
+F0 01 10 B2 00
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0xF0) | |
+| 1 | not used | |
+| 2 | sub-function | |
+| 3 | checksum | |
+| 4 | reply | |
+
+## sub-functions : 0x1C & 0x1D (Get)
+
+2nd & 3rd byte of the number of burner starts
+
+Example:
+```
+F0 01 1C 82 08
+F0 01 1D 86 76
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0xF0) | |
+| 1 | not used | |
+| 2 | sub-function | |
+| 3 | checksum | |
+| 4 | reply | |
+
+Together with telegram type 0xAB, the total number of burner starts is shown by:
+
+value(0x1C) <<16 + value(0x1D) <<8 + value(0xAB)
+
+## sub-functions : 0x1E & 0x1F (Get)
+
+2nd & 3rd byte of the total active time of the burner
+
+Example:
+```
+F0 01 1E 8A AE
+F0 01 1F 8E 33
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0xF0) | |
+| 1 | not used | |
+| 2 | sub-function | |
+| 3 | checksum | |
+| 4 | reply | |
+
+Together with telegram type 0xAA, the total active time of the burner (in minutes) is shown by:
+
+value(0x1F) <<16 + value(0x1E) <<8 + value(0xAA)
+
+## sub-function : 0x21 (Get)
+
+most likely the KIM-number (fit to GB112)
+
+Example:
+```
+F0 01 21 76 3D
+```
+
+| pos | description | notes |
+| - | - | - |
+| 0 | type (0xF0) | |
+| 1 | not used | |
+| 2 | sub-function (0x21) | |
+| 3 | checksum | |
+| 4 | KIM-nr.| |
+
+iRT-ESP uses this number to figure out the boiler-type.
+
 
 # List of unknown / yet not used Get-commands
 
