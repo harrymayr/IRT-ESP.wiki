@@ -5,6 +5,7 @@ Set messages are always 4 bytes long. The first byte is the telegram type (0x00-
 
 # Get messages
 Get messages are 5 bytes long. The first 4 bytes are send by the thermostat followed by a single response byte from the boiler. The first byte is the telegram type (0x80 - 0xFF) followed by 2 unused bytes. The third byte is the checksum, followed by the boilers response: `TT xx xx CC RR`
+Special conditions for 0xF0 telegram types. Here the 3rd byte is a sub function.
 
 # Telegram Type : 0x01 (Set)
 
