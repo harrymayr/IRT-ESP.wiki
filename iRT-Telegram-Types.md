@@ -583,6 +583,7 @@ ED A5 F0 XX C6
 |||![CommandsA5 A7](https://user-images.githubusercontent.com/104222469/215331710-29e3a5a9-37c7-42ca-bb8b-2a90122f25c2.PNG)|
 | 0xA9 | 0 - 255 | changes every hour, counts up, no dependency to burner runtime |
 | 0xAC | 0: (SC 0H), 87: =H, 42-47 if pump is on, 53 after reset  | looks like an internal setpoint (max possible for the intendend mode?)  of the burner power |
+| 0xAD | 0xFF: SC='=H', mostly 0x02 if burner is off. 2-38 otherwise | beside 0xFF not strong syncronized w/ SC |
 | 0xAE | same as 0xA4 (current flow temp) | - |
 | 0xAF | 0x01 if pump is on, 0x61: =H, 0x80 if pump is off, 0x05: ?? | - |
 | 0xB0 | 0x08: SC='0U'; 0x0A: '0H'; 0x0C: '0y'; 0x28: '0C'?; 0x40: '-H'; 0x64: '=H'| also see values 0x00, 0x60 and 0x68 |
@@ -597,3 +598,16 @@ ED A5 F0 XX C6
 | 0xBC | 1 - 60 | count down seconds (at least 10 sec resolution) |
 | 0xBD | 1 - 60 | count down minutes |
 | 0xBE | 1-96 | count down hours - all of the 3 times are independend of burner runtime but start after a reset w/ 96:60:59|
+| 0xBF | 0 most of the time, but random numbers for few seconds | not clear if correlated to SC, signal is short (data polled every 40 sec.) |
+| 0xC0 | 0 | - |
+| 0xC1 | 0 | - |
+| 0xC2 | 0 most of the time, but random numbers for few seconds | not clear if correlated to SC, signal is short (data polled every 40 sec.) |
+| 0xC3 | 0: burner off, 1 burner on | for longer burner times, sometimes goes down to 0 for short time|
+| 0xC4 | 0 | - |
+| 0xC5 | 0x00: SC='-H', 0xFF/0xFE: SC='0y'&'=H', linear decrease on '0A'/'0H'| - |
+| 0xC6 | 0 | - |
+| 0xC7 | 0 | - |
+| 0xC8 | 0 | - |
+| 0xCA | 0 | - |
+| 0xCB | 1 - 24 | count down hours (not sycronized to time) |
+| 0xCC | 0x00: burner off, 0x18: burner on (-H or =H) | - |
