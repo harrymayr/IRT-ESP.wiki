@@ -613,7 +613,7 @@ F0 01 1F 8E 33
 
 Together with telegram type 0xAA, the total active time of the burner (in minutes) is shown by:
 
-value(0x1F) <<16 + value(0x1E) <<8 + value(0xAA)
+value(0x1E) <<16 + value(0x1F) <<8 + value(0xAA)
 
 ## sub-function : 0x21 (Get)
 
